@@ -13,6 +13,29 @@ Painel de controle e telemetria local estilo Stream Deck otimizado para tablets 
 - **Clima & Alertas:** Previsão detalhada, histórico de notificações/alertas e limpeza do tablet via ADB.
 - **Bandeja do Windows (`PB`):** O `IniciarPhoneBox.exe` roda em segundo plano na área de notificação com visualizador de logs e opção para encerrar o servidor.
 
+## Capturas de Tela (Genesis GT-7304 · 1024×600)
+
+### Home
+![Home](screenshots/01_home.png)
+
+### Principal (Grade 5×3)
+![Principal](screenshots/02_principal.png)
+
+### OBS & Live
+![OBS e Live](screenshots/03_obs_live.png)
+
+### Antigravity (Ações, Modelos & Consumo em Tempo Real)
+![Antigravity](screenshots/04_antigravity.png)
+
+### Processos
+![Processos](screenshots/05_processos.png)
+
+### Foco (Pomodoro & Notas)
+![Foco](screenshots/06_foco.png)
+
+### Clima & Alertas
+![Clima e Alertas](screenshots/07_clima_alertas.png)
+
 ## Como compilar e executar (Windows)
 
 Requisitos: Windows com `.NET Framework 4.x` (`csc.exe` em `C:\Windows\Microsoft.NET\Framework64\v4.0.30319`).
