@@ -26,3 +26,7 @@ Requisitos: Windows com `.NET Framework 4.x` (`csc.exe` em `C:\Windows\Microsoft
    C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /nologo /optimize+ /target:winexe /reference:System.Windows.Forms.dll /reference:System.Drawing.dll /out:IniciarPhoneBox.exe IniciarPhoneBox.cs
    ```
 3. Abra no tablet (ou navegador): `http://<IP_DO_PC>:8765` (editor de botões em `/editor`).
+
+## Créditos e Inspiração
+
+Este projeto foi inspirado e baseado no [PhoneBox](https://github.com/ersinkoc/phonebox) de [@ersinkoc](https://github.com/ersinkoc), adaptado em versão leve (ES5 + servidor `.NET Framework 4`) para rodar em tablets Android antigos como o Genesis GT-7304.
