@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Editor - PhoneBox GT-7304</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 24px;
+    background: #0b101b;
+    color: #e2e8f0;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #1e293b;
+  }
+  h1 { margin: 0; font-size: 22px; }
+  .actions { display: flex; gap: 10px; }
+  button {
+    border: none;
+    border-radius: 8px;
+    padding: 9px 14px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 13px;
+  }
+  .btn-primary { background: #2563eb; color: #fff; }
+  .btn-secondary { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; }
+  .btn-danger { background: #991b1b; color: #fee2e2; padding: 6px 10px; font-size: 12px; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+  .tab { background: #151e30; color: #94a3b8; border: 1px solid #26334d; }
+  .tab.active { background: #2563eb; color: #fff; border-color: #3b82f6; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 12px;
+  }
+  .card {
+    background: #131b2c;
+    border: 1px solid #23304a;
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .row { margin-bottom: 8px; }
+  label { display: block; font-size: 11px; color: #94a3b8; margin-bottom: 3px; }
+  input, select {
+    width: 100%;
+    padding: 7px 9px;
+    border-radius: 6px;
+    border: 1px solid #334155;
+    background: #0b101b;
+    color: #f8fafc;
+    font-size: 13px;
+  }
+  .card-foot { display: flex; justify-content: space-between; margin-top: 10px; }
+  .msg { margin-top: 12px; font-weight: 600; color: #34d399; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <h1>PhoneBox GT-7304 &mdash; Editor do Painel</h1>
+    <div class="actions">
+      <a href="/" target="_blank"><button class="btn-secondary" type="button">Visualizar Painel</button></a>
+      <button class="btn-secondary" type="button" onclick="addPage()">+ Nova Página</button>
+      <button class="btn-secondary" type="button" onclick="addButton()">+ Novo Botão</button>
+      <button class="btn-primary" type="button" onclick="saveConfig()">Salvar no Tablet</button>
+    </div>
+  </div>
+  <div id="tabs" class="tabs"></div>
+  <div id="grid" class="grid"></div>
+  <div id="msg" class="msg"></div>
+</div>
+<script>
+const ICONS = ["play","prev","next","volup","voldown","mute","mic","camera","layers","home","monitor","rec","broadcast","replay","folder","calc","edit","terminal","cpu","settings","lock"];
+let cfg = { title: "PhoneBox GT-7304", pages: [] };
+let pageIdx = 0;
+
+async function load() {
+  const res = await fetch("/api/config");
+  const data = await res.json();
+  cfg = data.config;
+  render();
+}
+
+function render() {
+  const tabs = document.getElementById("tabs");
+  tabs.innerHTML = cfg.pages.map((p, i) =>
+    `<button class="tab ${i === pageIdx ? "active" : ""}" onclick="pageIdx=${i};render()">${esc(p.name)} (${p.buttons.length})</button>`
+  ).join("");
+
+  const page = cfg.pages[pageIdx];
+  const grid = document.getElementById("grid");
+  if (!page) { grid.innerHTML = ""; return; }
+  grid.innerHTML = page.buttons.map((b, i) => `
+    <div class="card">
+      <div class="row"><label>Rótulo</label><input value="${esc(b.label)}" onchange="cfg.pages[${pageIdx}].buttons[${i}].label=this.value"></div>
+      <div class="row"><label>Subtítulo</label><input value="${esc(b.sub||"")}" onchange="cfg.pages[${pageIdx}].buttons[${i}].sub=this.value"></div>
+      <div class="row"><label>Tipo</label>
+        <select onchange="cfg.pages[${pageIdx}].buttons[${i}].type=this.value">
+          ${["media_target","spotify","youtube","media","hotkey","ag_key","ag_decision","launch","cmd","focus_ag","lock"].map(t => `<option value="${t}" ${b.type===t?"selected":""}>${t}</option>`).join("")}
+        </select>
+      </div>
+      <div class="row"><label>Alvo (tecla, exe ou URL)</label><input value="${esc(b.target||"")}" onchange="cfg.pages[${pageIdx}].buttons[${i}].target=this.value"></div>
+      <div class="row"><label>Ícone</label>
+        <select onchange="cfg.pages[${pageIdx}].buttons[${i}].icon=this.value">
+          ${ICONS.map(ic => `<option value="${ic}" ${b.icon===ic?"selected":""}>${ic}</option>`).join("")}
+        </select>
+      </div>
+      <div class="row"><label>Cor</label><input type="color" value="${esc(b.color||"#3b82f6")}" onchange="cfg.pages[${pageIdx}].buttons[${i}].color=this.value"></div>
+      <div class="card-foot">
+        <button class="btn-secondary" type="button" onclick="testBtn('${esc(b.id)}')">Testar</button>
+        <button class="btn-danger" type="button" onclick="cfg.pages[${pageIdx}].buttons.splice(${i},1);render()">Remover</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function addPage() {
+  const name = prompt("Nome da nova página:", "Nova Página");
+  if (!name) return;
+  cfg.pages.push({ id: "p_" + Date.now(), name, buttons: [] });
+  pageIdx = cfg.pages.length - 1;
+  render();
+}
+
+function addButton() {
+  if (!cfg.pages[pageIdx]) return;
+  cfg.pages[pageIdx].buttons.push({
+    id: "btn_" + Date.now(),
+    label: "Novo Botão",
+    sub: "Atalho",
+    icon: "play",
+    color: "#3b82f6",
+    type: "hotkey",
+    target: "CTRL+SHIFT+M"
+  });
+  render();
+}
+
+async function testBtn(id) {
+  await fetch("/api/action?id=" + encodeURIComponent(id));
+}
+
+async function saveConfig() {
+  const msg = document.getElementById("msg");
+  const res = await fetch("/api/config", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(cfg, null, 2)
+  });
+  const data = await res.json();
+  msg.textContent = data.ok ? "Configuração salva! O tablet atualizará automaticamente." : ("Erro: " + data.error);
+}
+
+function esc(s) {
+  return String(s || "").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+}
+
+load();
+</script>
+</body>
+</html>

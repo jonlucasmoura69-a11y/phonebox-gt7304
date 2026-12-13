@@ -1,0 +1,328 @@
+{
+    "title":  "PhoneBox GT-7304",
+    "pages":  [
+                  {
+                      "id":  "principal",
+                      "name":  "Principal",
+                      "buttons":  [
+                                      {
+                                          "id":  "mic_mute",
+                                          "label":  "Mutar Mic",
+                                          "sub":  "Ctrl+Shift+M",
+                                          "icon":  "mic",
+                                          "color":  "#ef4444",
+                                          "type":  "hotkey",
+                                          "target":  "CTRL+SHIFT+M"
+                                      },
+                                      {
+                                          "id":  "snip",
+                                          "label":  "Capturar Tela",
+                                          "sub":  "Win+Shift+S",
+                                          "icon":  "camera",
+                                          "color":  "#8b5cf6",
+                                          "type":  "hotkey",
+                                          "target":  "WIN+SHIFT+S"
+                                      },
+                                      {
+                                          "id":  "alt_tab",
+                                          "label":  "Trocar Janela",
+                                          "sub":  "Alt+Tab",
+                                          "icon":  "layers",
+                                          "color":  "#6366f1",
+                                          "type":  "hotkey",
+                                          "target":  "ALT+TAB"
+                                      },
+                                      {
+                                          "id":  "app_spotify",
+                                          "label":  "Spotify",
+                                          "sub":  "Abrir App",
+                                          "icon":  "play",
+                                          "color":  "#1db954",
+                                          "type":  "launch",
+                                          "target":  "spotify:"
+                                      },
+                                      {
+                                          "id":  "app_youtube",
+                                          "label":  "YouTube",
+                                          "sub":  "Abrir Navegador",
+                                          "icon":  "broadcast",
+                                          "color":  "#ff0000",
+                                          "type":  "launch",
+                                          "target":  "https://www.youtube.com"
+                                      },
+                                      {
+                                          "id":  "app_explorer",
+                                          "label":  "Arquivos",
+                                          "sub":  "Explorer",
+                                          "icon":  "folder",
+                                          "color":  "#f59e0b",
+                                          "type":  "launch",
+                                          "target":  "explorer.exe"
+                                      },
+                                      {
+                                          "id":  "app_calc",
+                                          "label":  "Calculadora",
+                                          "sub":  "Calc",
+                                          "icon":  "calc",
+                                          "color":  "#3b82f6",
+                                          "type":  "launch",
+                                          "target":  "calc.exe"
+                                      },
+                                      {
+                                          "id":  "app_notepad",
+                                          "label":  "Bloco Notas",
+                                          "sub":  "Notepad",
+                                          "icon":  "edit",
+                                          "color":  "#10b981",
+                                          "type":  "launch",
+                                          "target":  "notepad.exe"
+                                      },
+                                      {
+                                          "id":  "app_ps",
+                                          "label":  "PowerShell",
+                                          "sub":  "Terminal",
+                                          "icon":  "terminal",
+                                          "color":  "#06b6d4",
+                                          "type":  "launch",
+                                          "target":  "powershell.exe"
+                                      },
+                                      {
+                                          "id":  "app_taskmgr",
+                                          "label":  "Gerenc. Tarefas",
+                                          "sub":  "Ctrl+Shift+Esc",
+                                          "icon":  "cpu",
+                                          "color":  "#8b5cf6",
+                                          "type":  "hotkey",
+                                          "target":  "CTRL+SHIFT+ESC"
+                                      },
+                                      {
+                                          "id":  "app_sound",
+                                          "label":  "Painel Som",
+                                          "sub":  "mmsys.cpl",
+                                          "icon":  "volup",
+                                          "color":  "#ec4899",
+                                          "type":  "launch",
+                                          "target":  "mmsys.cpl"
+                                      },
+                                      {
+                                          "id":  "app_editor",
+                                          "label":  "Editor Deck",
+                                          "sub":  "Abrir no PC",
+                                          "icon":  "settings",
+                                          "color":  "#14b8a6",
+                                          "type":  "launch",
+                                          "target":  "http://127.0.0.1:8765/editor"
+                                      },
+                                      {
+                                          "id":  "pc_lock",
+                                          "label":  "Bloquear PC",
+                                          "sub":  "Win+L",
+                                          "icon":  "lock",
+                                          "color":  "#ef4444",
+                                          "type":  "lock",
+                                          "target":  ""
+                                      },
+                                      {
+                                          "id":  "app_antigravity_ide",
+                                          "label":  "Antigravity IDE",
+                                          "sub":  "Abrir IDE",
+                                          "icon":  "terminal",
+                                          "color":  "#14b8a6",
+                                          "type":  "launch",
+                                          "target":  "C:\\Users\\DigitalSafe\\AppData\\Local\\Programs\\Antigravity IDE\\Antigravity IDE.exe"
+                                      },
+                                      {
+                                          "id":  "app_antigravity",
+                                          "label":  "Antigravity",
+                                          "sub":  "Abrir App",
+                                          "icon":  "layers",
+                                          "color":  "#8b5cf6",
+                                          "type":  "launch",
+                                          "target":  "C:\\Users\\DigitalSafe\\AppData\\Local\\Programs\\antigravity\\Antigravity.exe"
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "obs_live",
+                      "name":  "OBS \u0026 Live",
+                      "buttons":  [
+                                      {
+                                          "id":  "obs_s1",
+                                          "label":  "Cena 1",
+                                          "sub":  "F13",
+                                          "icon":  "monitor",
+                                          "color":  "#3b82f6",
+                                          "type":  "hotkey",
+                                          "target":  "F13"
+                                      },
+                                      {
+                                          "id":  "obs_s2",
+                                          "label":  "Cena 2",
+                                          "sub":  "F14",
+                                          "icon":  "monitor",
+                                          "color":  "#3b82f6",
+                                          "type":  "hotkey",
+                                          "target":  "F14"
+                                      },
+                                      {
+                                          "id":  "obs_s3",
+                                          "label":  "Cena 3",
+                                          "sub":  "F15",
+                                          "icon":  "monitor",
+                                          "color":  "#3b82f6",
+                                          "type":  "hotkey",
+                                          "target":  "F15"
+                                      },
+                                      {
+                                          "id":  "obs_rec",
+                                          "label":  "Gravar",
+                                          "sub":  "F16",
+                                          "icon":  "rec",
+                                          "color":  "#ef4444",
+                                          "type":  "hotkey",
+                                          "target":  "F16"
+                                      },
+                                      {
+                                          "id":  "obs_stream",
+                                          "label":  "Live / Stream",
+                                          "sub":  "F17",
+                                          "icon":  "broadcast",
+                                          "color":  "#ec4899",
+                                          "type":  "hotkey",
+                                          "target":  "F17"
+                                      },
+                                      {
+                                          "id":  "obs_replay",
+                                          "label":  "Replay",
+                                          "sub":  "F18",
+                                          "icon":  "replay",
+                                          "color":  "#f59e0b",
+                                          "type":  "hotkey",
+                                          "target":  "F18"
+                                      },
+                                      {
+                                          "id":  "obs_mic",
+                                          "label":  "Mic OBS",
+                                          "sub":  "F19",
+                                          "icon":  "mic",
+                                          "color":  "#10b981",
+                                          "type":  "hotkey",
+                                          "target":  "F19"
+                                      },
+                                      {
+                                          "id":  "obs_audio",
+                                          "label":  "Áudio OBS",
+                                          "sub":  "F20",
+                                          "icon":  "mute",
+                                          "color":  "#06b6d4",
+                                          "type":  "hotkey",
+                                          "target":  "F20"
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "antigravity",
+                      "name":  "Antigravity",
+                      "buttons":  [
+                                      {
+                                          "id":  "ag_focus",
+                                          "label":  "Focar AG",
+                                          "sub":  "Antigravity IDE",
+                                          "icon":  "terminal",
+                                          "color":  "#14b8a6",
+                                          "type":  "focus_ag",
+                                          "target":  ""
+                                      },
+                                      {
+                                          "id":  "ag_allow",
+                                          "label":  "Aceitar Ação",
+                                          "sub":  "Aprovar Ferramenta",
+                                          "icon":  "play",
+                                          "color":  "#10b981",
+                                          "type":  "ag_decision",
+                                          "target":  "allow"
+                                      },
+                                      {
+                                          "id":  "ag_deny",
+                                          "label":  "Recusar Ação",
+                                          "sub":  "Negar Ferramenta",
+                                          "icon":  "lock",
+                                          "color":  "#ef4444",
+                                          "type":  "ag_decision",
+                                          "target":  "deny"
+                                      },
+                                      {
+                                          "id":  "ag_new_chat",
+                                          "label":  "Novo Chat IA",
+                                          "sub":  "Ctrl+Shift+L",
+                                          "icon":  "edit",
+                                          "color":  "#8b5cf6",
+                                          "type":  "ag_key",
+                                          "target":  "CTRL+SHIFT+L"
+                                      },
+                                      {
+                                          "id":  "ag_palette",
+                                          "label":  "Comandos IDE",
+                                          "sub":  "Ctrl+Shift+P",
+                                          "icon":  "layers",
+                                          "color":  "#6366f1",
+                                          "type":  "ag_key",
+                                          "target":  "CTRL+SHIFT+P"
+                                      },
+                                      {
+                                          "id":  "ag_terminal",
+                                          "label":  "Terminal IDE",
+                                          "sub":  "Ctrl+J",
+                                          "icon":  "cpu",
+                                          "color":  "#06b6d4",
+                                          "type":  "ag_key",
+                                          "target":  "CTRL+J"
+                                      }
+                                  ],
+                      "models":  [
+                                     {
+                                         "name":  "Gemini 4 Neon",
+                                         "tier":  "Medium",
+                                         "badge":  "New",
+                                         "provider":  "gemini",
+                                         "active":  false
+                                     },
+                                     {
+                                         "name":  "Gemini 4 Carbon",
+                                         "tier":  "Medium",
+                                         "badge":  "",
+                                         "provider":  "gemini",
+                                         "active":  false
+                                     },
+                                     {
+                                         "name":  "Gemini 4 Hydrogen",
+                                         "tier":  "Medium",
+                                         "badge":  "",
+                                         "provider":  "gemini",
+                                         "active":  false
+                                     },
+                                     {
+                                         "name":  "Orchestrator",
+                                         "tier":  "Gemini 4 Neon High",
+                                         "badge":  "New",
+                                         "provider":  "gemini",
+                                         "active":  false
+                                     },
+                                     {
+                                         "name":  "Claude Opus 5.5",
+                                         "tier":  "Medium",
+                                         "badge":  "",
+                                         "provider":  "claude",
+                                         "active":  false
+                                     },
+                                     {
+                                         "name":  "Claude Sonnet 5.5",
+                                         "tier":  "Medium",
+                                         "badge":  "",
+                                         "provider":  "claude",
+                                         "active":  false
+                                     }
+                                 ]
+                  }
+              ]
+}

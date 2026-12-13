@@ -1,0 +1,6 @@
+# Executaveis compilados localmente (compilados a partir dos .cs)
+*.exe
+
+# Arquivos de runtime e token local
+ag_token.txt
+notes.txt
