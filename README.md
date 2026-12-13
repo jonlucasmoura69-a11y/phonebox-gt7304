@@ -50,6 +50,7 @@ Requisitos: Windows com `.NET Framework 4.x` (`csc.exe` em `C:\Windows\Microsoft
    ```
 3. Abra no tablet (ou navegador): `http://<IP_DO_PC>:8765` (editor de botões em `/editor`).
 
-## Créditos e Inspiração
+## Créditos e Colaboradores
 
-Este projeto foi inspirado e baseado no [PhoneBox](https://github.com/ersinkoc/phonebox) de [@ersinkoc](https://github.com/ersinkoc), adaptado em versão leve (ES5 + servidor `.NET Framework 4`) para rodar em tablets Android antigos como o Genesis GT-7304.
+- **Inspiração:** Baseado no [PhoneBox](https://github.com/ersinkoc/phonebox) de [@ersinkoc](https://github.com/ersinkoc), adaptado em versão leve (ES5 + servidor `.NET Framework 4`) para rodar em tablets Android antigos como o Genesis GT-7304.
+- **Colaborador:** Desenvolvido com auxílio do **Google Antigravity** (assistente de programação com IA), que colaborou na arquitetura, otimização para WebView legado, integração de telemetria e documentação.
